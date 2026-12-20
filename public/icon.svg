@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="حسان-مدني">
+  <rect width="512" height="512" fill="#14532D" />
+  <rect x="38" y="38" width="436" height="436" rx="44" fill="none" stroke="#C8A96A" stroke-opacity="0.38" stroke-width="4" />
+  <!-- Pillar & base -->
+  <line x1="256" y1="128" x2="256" y2="336" stroke="#F7F4EE" stroke-width="14" stroke-linecap="round" />
+  <circle cx="256" cy="116" r="14" fill="#C8A96A" />
+  <!-- Balance beam -->
+  <line x1="146" y1="168" x2="366" y2="168" stroke="#C8A96A" stroke-width="12" stroke-linecap="round" />
+  <!-- Left pan -->
+  <line x1="158" y1="168" x2="122" y2="248" stroke="#F7F4EE" stroke-width="7" stroke-linecap="round" />
+  <line x1="158" y1="168" x2="194" y2="248" stroke="#F7F4EE" stroke-width="7" stroke-linecap="round" />
+  <path d="M112 248 Q158 290 204 248 Z" fill="#F7F4EE" />
+  <!-- Right pan -->
+  <line x1="354" y1="168" x2="318" y2="248" stroke="#F7F4EE" stroke-width="7" stroke-linecap="round" />
+  <line x1="354" y1="168" x2="390" y2="248" stroke="#F7F4EE" stroke-width="7" stroke-linecap="round" />
+  <path d="M308 248 Q354 290 400 248 Z" fill="#F7F4EE" />
+  <!-- Open book base -->
+  <path d="M256 340 C220 318 176 318 136 336 L136 382 C176 364 220 364 256 388 C292 364 336 364 376 382 L376 336 C336 318 292 318 256 340 Z" fill="#F7F4EE" />
+  <line x1="256" y1="340" x2="256" y2="388" stroke="#14532D" stroke-width="6" />
+</svg>
