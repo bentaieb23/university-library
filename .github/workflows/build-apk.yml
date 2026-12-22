@@ -67,6 +67,7 @@ jobs:
         run: |
           mkdir -p android/app/src/main/res/drawable
           cp public/pwa-512x512.png android/app/src/main/res/drawable/app_icon.png
+          cp public/pwa-maskable-512x512.png android/app/src/main/res/drawable/app_icon_round.png
           sed -i 's|@mipmap/ic_launcher|@drawable/app_icon|g; s|@mipmap/ic_launcher_round|@drawable/app_icon|g' android/app/src/main/AndroidManifest.xml
 
       - name: Build debug APK
