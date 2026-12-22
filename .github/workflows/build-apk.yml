@@ -1,0 +1,51 @@
+name: Build Hassen Obligations APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "www/**"
+      - "capacitor.config.json"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Capacitor tooling
+        run: npm install --no-save --package-lock=false @capacitor/cli@7.6.11 @capacitor/core@7.6.11 @capacitor/android@7.6.11
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync local web assets
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          ./gradlew assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
