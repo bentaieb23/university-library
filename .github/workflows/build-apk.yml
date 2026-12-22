@@ -30,7 +30,7 @@ jobs:
           node-version: "22"
 
       - name: Install pinned Capacitor tooling
-        run: npm install --no-save --package-lock=false @capacitor/cli@7.6.11 @capacitor/core@7.6.11 @capacitor/android@7.6.11
+        run: npm install --legacy-peer-deps --no-save --package-lock=false @capacitor/cli@7.6.11 @capacitor/core@7.6.11 @capacitor/android@7.6.11
 
       - name: Generate Android project
         run: npx cap add android
