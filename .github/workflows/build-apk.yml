@@ -38,6 +38,10 @@ jobs:
       - name: Sync local web assets
         run: npx cap sync android
 
+      - name: Add Maven Central mirror
+        run: |
+          find android -type f -name '*.gradle' -exec sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2" }; mavenCentral()|g' {} +
+
       - name: Build debug APK
         run: |
           cd android
