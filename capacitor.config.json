@@ -1,0 +1,8 @@
+{
+  "appId": "com.universitylibrary.hassanmadani",
+  "appName": "حسان-مدني",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f6f5f0"
+  }
+}
