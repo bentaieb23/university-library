@@ -50,6 +50,18 @@ jobs:
       - name: Add Maven Central mirror
         run: |
           find android -type f -name '*.gradle' -exec sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2" }; mavenCentral()|g' {} +
+          cat > android/mirror.init.gradle <<'EOF'
+          allprojects {
+            buildscript.repositories {
+              maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
+              google()
+            }
+            repositories {
+              maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
+              google()
+            }
+          }
+          EOF
 
       - name: Apply app launcher icon
         run: |
@@ -60,7 +72,7 @@ jobs:
       - name: Build debug APK
         run: |
           cd android
-          ./gradlew assembleDebug
+          ./gradlew --init-script mirror.init.gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
